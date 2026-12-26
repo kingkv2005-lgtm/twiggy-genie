@@ -12,7 +12,9 @@ import httpx
 ROOT=Path(__file__).resolve().parents[1]
 @contextlib.contextmanager
 def live_server(use_llm=False):
-    with tempfile.TemporaryDirectory(prefix="twiggy-test-") as folder:
+    # Windows may briefly retain a handle to the subprocess log after the process exits.
+    # Best-effort deletion of disposable test artifacts must not mask the test outcome.
+    with tempfile.TemporaryDirectory(prefix="twiggy-test-",ignore_cleanup_errors=True) as folder:
         with socket.socket() as sock:
             sock.bind(("127.0.0.1",0))
             port=sock.getsockname()[1]

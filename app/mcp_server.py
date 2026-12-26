@@ -13,8 +13,15 @@ from .auth import resolve_token, CommerceError
 from . import commerce
 from .schemas import Diet, Filters, CartChange, Constraints, PlaceOrder, RestaurantResults, MenuResults, Cart, Preview, Order
 
-PUBLIC_URL=os.getenv("PUBLIC_BASE_URL","http://127.0.0.1:8000").rstrip("/")
-hosts=["127.0.0.1:*","localhost:*","127.0.0.1","localhost",urlparse(PUBLIC_URL).netloc]
+# For the Render deployment, the platform-assigned HTTPS URL is authoritative.
+# Avoid stale manual hostnames after a service is created or renamed. Elsewhere,
+# use the explicit public origin. Never trust arbitrary incoming Host headers.
+render_url=os.getenv("RENDER_EXTERNAL_URL","").strip().rstrip("/")
+PUBLIC_URL=render_url or os.getenv("PUBLIC_BASE_URL","").strip().rstrip("/") or "http://127.0.0.1:8000"
+public=urlparse(PUBLIC_URL)
+hosts=["127.0.0.1:*","localhost:*","127.0.0.1","localhost",public.netloc]
+if public.port is None and public.scheme in ("https","http"):
+    hosts.append(public.netloc+(":443" if public.scheme=="https" else ":80"))
 origins=["http://127.0.0.1:*","http://localhost:*",PUBLIC_URL,*os.getenv("FRONTEND_ORIGINS","").split(",")]
 
 class TwiggyTokenVerifier:

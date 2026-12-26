@@ -3,6 +3,7 @@ import argparse
 import asyncio
 from pathlib import Path
 import json
+import math
 import re
 import time
 import statistics
@@ -39,11 +40,42 @@ def violations(cart,profile,expect,text):
     if "something spicy" in text and any(i["spice_level"]<4 for i in cart["items"]):errors.append("spice")
     return sorted(set(errors))
 
-async def evaluate(base_url,limit,output):
+def summarize(records, limit, mode):
+    n=len(records)
+    return {"count":n,"target_count":limit,"complete":n==limit,"requested_mode":mode,
+        "success_count":sum(r["success"] for r in records),
+        "task_success_rate":round(sum(r["success"] for r in records)/n,4) if n else 0.0,
+        "constraint_violation_cases":sum(bool(r["violations"]) for r in records),
+        "constraint_violation_rate":round(sum(bool(r["violations"]) for r in records)/n,4) if n else 0.0,
+        "average_tool_calls":round(statistics.mean(r["tool_calls"] for r in records),2) if n else 0.0,
+        "average_latency_seconds":round(statistics.mean(r["latency_seconds"] for r in records),3) if n else 0.0,
+        "total_cost_usd":sum(r["cost_usd"] for r in records) if all(r["cost_usd"] is not None for r in records) else None,
+        "modes":sorted({m for r in records for m in r["modes"]}),"records":records}
+
+def checkpoint(output, records, limit, mode):
+    result=summarize(records,limit,mode)
+    path=Path(output)
+    tmp=path.with_name(path.name+".tmp")
+    tmp.write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    tmp.replace(path)
+    return result
+
+async def evaluate(base_url,limit,output,delay=0.0,resume=False,stop_on_runtime_error=False,mode="local"):
     intents=json.loads((ROOT/"data/intents.json").read_text())[:limit]
     records=[]
+    if resume and Path(output).is_file():
+        previous=json.loads(Path(output).read_text(encoding="utf-8"))
+        records=previous["records"]
+        if previous.get("requested_mode")!=mode or len(records)>limit or any(
+                (r["id"],r["text"])!=(c["id"],c["text"]) for r,c in zip(records,intents)):
+            raise ValueError("Cannot resume a report from a different mode or sample sequence.")
+        print(f"Resuming after {len(records)} recorded cases; earlier outcomes are retained.",flush=True)
+    checkpoint(output,records,limit,mode)
     async with httpx.AsyncClient(base_url=base_url,trust_env=False,timeout=180) as client:
-        for case in intents:
+        for case in intents[len(records):]:
+            if records and delay:
+                print(f"Waiting {delay:g}s before next sample (provider rate-limit pacing)...",flush=True)
+                await asyncio.sleep(delay)
             start=time.perf_counter()
             profile={"budget":500,**case["profile"]}
             expect=case["expect"]
@@ -95,18 +127,12 @@ async def evaluate(base_url,limit,output):
                 "cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
                 "latency_seconds":round(time.perf_counter()-start,3)}
             records.append(record)
+            checkpoint(output,records,limit,mode)
             print(f"{case['id']:02d} {'PASS' if record['success'] else 'FAIL'} {record['tool_calls']} tools — {', '.join(reasons+errors) or text[:75]}",flush=True)
-    n=len(records)
-    result={"count":n,"success_count":sum(r["success"] for r in records),
-        "task_success_rate":round(sum(r["success"] for r in records)/n,4),
-        "constraint_violation_cases":sum(bool(r["violations"]) for r in records),
-        "constraint_violation_rate":round(sum(bool(r["violations"]) for r in records)/n,4),
-        "average_tool_calls":round(statistics.mean(r["tool_calls"] for r in records),2),
-        "average_latency_seconds":round(statistics.mean(r["latency_seconds"] for r in records),3),
-        "total_cost_usd":sum(r["cost_usd"] for r in records) if all(r["cost_usd"] is not None for r in records) else None,
-        "modes":sorted({m for r in records for m in r["modes"]}),
-        "records":records}
-    Path(output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+            if stop_on_runtime_error and "agent runtime error" in reasons and len(records)<limit:
+                print("Paused after a runtime error. The failure was saved; check provider limits and resume when ready.",flush=True)
+                break
+    result=checkpoint(output,records,limit,mode)
     print(json.dumps({k:v for k,v in result.items() if k!="records"},indent=2))
 
 if __name__=="__main__":
@@ -115,7 +141,13 @@ if __name__=="__main__":
     parser.add_argument("--limit",type=int,default=40,choices=range(1,41))
     parser.add_argument("--output",default="eval_results.json")
     parser.add_argument("--llm",action="store_true",help="Enable configured LLM on disposable backend")
+    parser.add_argument("--delay",type=float,default=0,help="Seconds to wait between cases, excluded from case latency")
+    parser.add_argument("--resume",action="store_true",help="Continue the saved report without rerunning completed cases")
+    parser.add_argument("--stop-on-runtime-error",action="store_true",help="Save and pause after a runtime error")
     args=parser.parse_args()
-    if args.url:asyncio.run(evaluate(args.url,args.limit,args.output))
+    if args.delay<0 or not math.isfinite(args.delay):parser.error("--delay must be finite and nonnegative")
+    mode="remote:"+args.url.rstrip("/") if args.url else ("llm" if args.llm else "local")
+    options=(args.delay,args.resume,args.stop_on_runtime_error,mode)
+    if args.url:asyncio.run(evaluate(args.url,args.limit,args.output,*options))
     else:
-        with live_server(use_llm=args.llm) as url:asyncio.run(evaluate(url,args.limit,args.output))
+        with live_server(use_llm=args.llm) as url:asyncio.run(evaluate(url,args.limit,args.output,*options))

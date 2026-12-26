@@ -80,6 +80,11 @@ Configure env vars in the service settings (not the repository):
 
 Render may assign the URL during creation; update PUBLIC_BASE_URL and FRONTEND_ORIGINS to that exact
 HTTPS origin and redeploy. The health check path is /api/health.
+On Render the MCP server uses the platform-provided `RENDER_EXTERNAL_URL` as its canonical origin
+and validates the exact hostname; DNS-rebinding protection remains enabled. If the service uses
+Render's default port 10000 rather than 8000, set `MCP_INTERNAL_URL=http://127.0.0.1:10000/mcp`
+or omit it so Genie derives the internal port from `PORT`. An explicit internal URL must match
+the port shown in the Uvicorn startup log.
 Set DATABASE_URL before public testing; the free web filesystem is ephemeral.
 Official Render Docker docs: https://render.com/docs/docker ; free-plan limitations:
 https://render.com/docs/free .
