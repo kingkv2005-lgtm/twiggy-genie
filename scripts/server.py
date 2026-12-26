@@ -11,7 +11,7 @@ import httpx
 
 ROOT=Path(__file__).resolve().parents[1]
 @contextlib.contextmanager
-def live_server(use_llm=False):
+def live_server(use_llm=False,mcp_override=None):
     # Windows may briefly retain a handle to the subprocess log after the process exits.
     # Best-effort deletion of disposable test artifacts must not mask the test outcome.
     with tempfile.TemporaryDirectory(prefix="twiggy-test-",ignore_cleanup_errors=True) as folder:
@@ -20,7 +20,7 @@ def live_server(use_llm=False):
             port=sock.getsockname()[1]
         url=f"http://127.0.0.1:{port}"
         env={**os.environ,"DATABASE_URL":os.getenv("TEST_DATABASE_URL",""),"SQLITE_PATH":folder+"/test.db",
-            "MCP_INTERNAL_URL":url+"/mcp","PUBLIC_BASE_URL":url,"ORDER_STAGE_SECONDS":"30"}
+            "PORT":str(port),"MCP_INTERNAL_URL":mcp_override or url+"/mcp","PUBLIC_BASE_URL":url,"ORDER_STAGE_SECONDS":"30"}
         if not use_llm:
             env.update(LLM_API_KEY="",LLM_MODEL="")
         with open(folder+"/server.log","w+") as log:

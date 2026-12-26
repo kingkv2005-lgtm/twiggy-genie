@@ -14,7 +14,10 @@ from .commerce import get_profile
 from .schemas import Constraints,normalize_allergens
 
 logger=logging.getLogger(__name__)
-MCP_URL=os.getenv("MCP_INTERNAL_URL","").strip() or f"http://127.0.0.1:{os.getenv('PORT','8000')}/mcp"
+# On Render both the agent and MCP server run inside the same web service.
+# The Docker command binds PORT; stale development URLs must not override it.
+_loopback_mcp=f"http://127.0.0.1:{os.getenv('PORT') or '8000'}/mcp"
+MCP_URL=_loopback_mcp if os.getenv("RENDER_EXTERNAL_URL") else (os.getenv("MCP_INTERNAL_URL","").strip() or _loopback_mcp)
 LLM_KEY=os.getenv("LLM_API_KEY","")
 LLM_MODEL=os.getenv("LLM_MODEL","")
 LLM_BASE=os.getenv("LLM_BASE_URL","https://api.groq.com/openai/v1").rstrip("/")

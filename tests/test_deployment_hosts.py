@@ -4,6 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urlparse
 
 import httpx
 from mcp import ClientSession
@@ -20,7 +21,8 @@ class DeploymentHostTests(unittest.IsolatedAsyncioTestCase):
         cls.host="twiggy-test.onrender.com"
         cls.env=patch.dict(os.environ,{"RENDER_EXTERNAL_URL":"https://"+cls.host})
         cls.env.start()
-        cls.server=live_server()
+        # Simulate a stale, incorrect MCP_INTERNAL_URL copied from a local .env.
+        cls.server=live_server(mcp_override="http://127.0.0.1:1/mcp")
         cls.url=cls.server.__enter__()
 
     @classmethod
@@ -45,4 +47,18 @@ class DeploymentHostTests(unittest.IsolatedAsyncioTestCase):
                     json={"jsonrpc":"2.0","method":"tools/list","id":1})
                 self.assertEqual(bad.status_code,421)
                 self.assertIn("Invalid Host",bad.text)
+
+    async def test_render_internal_chat_ignores_stale_local_port(self):
+        async with httpx.AsyncClient(base_url=self.url,trust_env=False,timeout=30) as http:
+            health=(await http.get("/api/health")).json()
+            self.assertEqual(health["mcp_internal_port"],urlparse(self.url).port)
+            self.assertEqual(health["database_backend"],"sqlite" if not os.getenv("TEST_DATABASE_URL") else "postgresql")
+            r=await http.post("/api/eval/token",json={"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500})
+            r.raise_for_status()
+            headers={"Authorization":"Bearer "+r.json()["token"]}
+            r=await http.post("/api/chat",headers=headers,json={"message":"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian"})
+            r.raise_for_status()
+            self.assertIn("event: preview",r.text)
+            self.assertNotIn("event: error",r.text)
+            self.assertEqual((await http.get("/api/orders",headers=headers)).json()["orders"],[])
 

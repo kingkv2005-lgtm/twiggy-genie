@@ -6,10 +6,11 @@ from fastapi import FastAPI, Depends, Request
 from fastapi.responses import JSONResponse, StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+from urllib.parse import urlparse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
 from . import auth, commerce
-from .db import initialize
+from .db import initialize, POSTGRES
 from .limits import limit, limit_ip
 from .schemas import Profile, Signup, Login, Filters, CartChange, PlaceOrder, ChatRequest
 from .mcp_server import mcp, streamable_app
@@ -41,7 +42,12 @@ def current_user(token=Depends(current_token)):
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok"}
+    # Non-secret configuration diagnostics; never expose URLs with credentials or API keys.
+    from .agent import MCP_URL, LLM_KEY, LLM_MODEL
+    try: internal_port=urlparse(MCP_URL).port
+    except ValueError: internal_port=None
+    return {"status":"ok","database_backend":"postgresql" if POSTGRES else "sqlite",
+            "llm_configured":bool(LLM_KEY and LLM_MODEL),"mcp_internal_port":internal_port}
 
 @app.post("/api/auth/signup",status_code=201)
 def signup(body:Signup,request:Request):
