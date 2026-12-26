@@ -50,6 +50,9 @@ def summarize(records, limit, mode):
         "average_tool_calls":round(statistics.mean(r["tool_calls"] for r in records),2) if n else 0.0,
         "average_latency_seconds":round(statistics.mean(r["latency_seconds"] for r in records),3) if n else 0.0,
         "total_cost_usd":sum(r["cost_usd"] for r in records) if all(r["cost_usd"] is not None for r in records) else None,
+        "provider_rate_limit_responses":sum(r.get("provider_rate_limits",0) for r in records),
+        "provider_retries":sum(r.get("provider_retries",0) for r in records),
+        "rate_limited_fallback_cases":sum("rate_limited_hybrid" in r["modes"] for r in records),
         "modes":sorted({m for r in records for m in r["modes"]}),"records":records}
 
 def checkpoint(output, records, limit, mode):
@@ -124,6 +127,8 @@ async def evaluate(base_url,limit,output,delay=0.0,resume=False,stop_on_runtime_
                 "tool_calls":sum(d.get("tool_calls",0) for d in dones),
                 "input_tokens":sum(d.get("input_tokens",0) for d in dones),
                 "output_tokens":sum(d.get("output_tokens",0) for d in dones),
+                "provider_rate_limits":sum(d.get("provider_rate_limits",0) for d in dones),
+                "provider_retries":sum(d.get("provider_retries",0) for d in dones),
                 "cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
                 "latency_seconds":round(time.perf_counter()-start,3)}
             records.append(record)

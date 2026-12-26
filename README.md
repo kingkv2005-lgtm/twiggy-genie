@@ -51,9 +51,15 @@ the official MCP client over the real Streamable HTTP endpoint in both modes.
 
 When a configured LLM returns an unproductive response without changing the cart, Genie can
 recover through the deterministic catalogue planner for narrowly supported, actionable meal and
-cuisine requests. This runs only for an empty cart and never after a provider exception. Unknown
+cuisine requests. This runs only for an empty cart with no successful cart or order mutation. Unknown
 modifiers, ambiguous requests, named restaurants, edits and recommendation-only requests are not
 automatically recovered. These turns report `hybrid` mode and retain measured LLM token usage.
+When the provider responds with HTTP 429, Genie honours a numeric Retry-After header with at most
+two completion retries and a 70-second total wait budget per turn. It never repeats an MCP
+cart/order action. If that budget is exhausted, the same narrow empty-cart recovery is available
+and reported separately as `rate_limited_hybrid`. Other provider failures do not trigger recovery;
+the user can review the current cart before retrying. For straightforward single-item meal
+requests, a successful add can go directly to the server-validated preview, saving a model call.
 The original explicit confirmation rules remain unchanged.
 
 The actual ordering state machine is outside the LLM: it shows a validated preview, waits for yes,
@@ -141,7 +147,8 @@ python scripts/evaluate.py --url https://your-backend.example.com --output eval_
 
 The script checks each sample intent, the first response, actual cart constraints, absence of an
 order before confirmation, and checkout after approval where a preview exists. It records tool
-calls, end-to-end elapsed time, input/output token usage and cost when configured. It uses fresh
+calls, end-to-end elapsed time, input/output token usage and cost when configured. New reports also
+record provider 429 responses, completion retries and rate-limited hybrid cases. It uses fresh
 test users. A safe refusal is not counted as a successful fulfilment when the sample expects an
 actual order. The detailed JSON is saved under `reports/local-evaluation.json`.
 
@@ -162,8 +169,9 @@ suite also passed 7/7 tests. These tests don't guarantee the absence of other bu
 The PostgreSQL path passed the same seven integration tests on a temporary local PostgreSQL server.
 An external Groq provider passed a separate single-intent smoke test; the full real-LLM report
 is measured separately. Four additional integration tests exercise the catalogue-recovery branch
-using a deliberately unhelpful stub provider with the real backend and MCP transport. They are
-regression tests, not measured LLM quality scores.
+using a deliberately unhelpful stub provider with the real backend and MCP transport. Additional
+regressions cover bounded rate-limit retries, labelled recovery, no duplicate cart writes and
+early preview. These are regression tests, not measured LLM quality scores.
 
 Sample failures: IDs 5, 15, 20, 29, 34. The catalogue contains no Biryani restaurants in Pune
 or Delhi; the agent refuses to silently substitute another dish. Some dessert requests under

@@ -2,6 +2,7 @@
 import asyncio
 import json
 import logging
+import math
 import os
 import re
 from contextlib import asynccontextmanager
@@ -52,6 +53,9 @@ class Turn:
         self.calls=0
         self.input_tokens=0
         self.output_tokens=0
+        self.provider_rate_limits=0
+        self.provider_retries=0
+        self.provider_retry_wait=0.0
         self.mode="local"
         self.preview=None
         self.cart=None
@@ -312,6 +316,38 @@ The server handles preview and approval outside you; never claim an order was pl
 short and natural. If no item fits, explain and ask for an alternative. Name the specific allergen if refusing an unsafe request. Don't request relaxation
 of allergy or dietary safety. Do not call place_order or preview_order; the app will handle them."""
 
+class ProviderRateLimit(Exception):
+    """The completion provider returned HTTP 429, not a commerce tool failure."""
+
+async def provider_completion(client,turn,payload):
+    while True:
+        response=await client.post(LLM_BASE+"/chat/completions",headers={"Authorization":"Bearer "+LLM_KEY},json=payload)
+        if response.status_code!=429:
+            response.raise_for_status()
+            return response.json()
+        turn.provider_rate_limits+=1
+        # Retry only the rejected provider request, never a previously executed MCP write.
+        # Respect retry-after and bound the total wait; daily quota exhaustion must not hang chat.
+        try: wait=float(response.headers.get("retry-after",""))
+        except ValueError: wait=float("inf")
+        if not math.isfinite(wait) or wait<0 or turn.provider_retries>=2 or turn.provider_retry_wait+wait+0.25>70:
+            raise ProviderRateLimit("Provider quota unavailable or retry budget exhausted")
+        wait+=0.25
+        turn.provider_retries+=1
+        turn.provider_retry_wait+=wait
+        logger.warning("Provider rate limited; retrying completion in %.2fs",wait)
+        await turn.emit("provider_wait",{"seconds":round(wait,2)})
+        await asyncio.sleep(wait)
+
+def model_tool_data(name,data):
+    """Keep the public MCP result intact; remove redundant catalogue payload only for the model."""
+    if "error" in data:return data
+    if name=="search_restaurants":
+        keys=("id","name","city","cuisine","rating","eta_minutes","min_price","matching_dishes","is_open")
+        return {"restaurants":[{**{k:r[k] for k in keys if k in r},"sample_dishes":r.get("sample_dishes",[])[:1]}
+                               for r in data["restaurants"]]}
+    return data
+
 async def llm_plan(turn,state,message,profile,c):
     """OpenAI-compatible tool calling (Groq, Gemini compatible API, etc.)."""
     turn.mode="llm"
@@ -326,10 +362,7 @@ async def llm_plan(turn,state,message,profile,c):
     messages.append({"role":"user","content":message})
     async with httpx.AsyncClient(timeout=45,trust_env=False) as client:
         for _ in range(10):
-            response=await client.post(LLM_BASE+"/chat/completions",headers={"Authorization":"Bearer "+LLM_KEY},
-                json={"model":LLM_MODEL,"messages":messages,"tools":tools,"tool_choice":"auto","temperature":0.1})
-            response.raise_for_status()
-            body=response.json()
+            body=await provider_completion(client,turn,{"model":LLM_MODEL,"messages":messages,"tools":tools,"tool_choice":"auto","temperature":0.1})
             usage=body.get("usage") or {}
             turn.input_tokens+=usage.get("prompt_tokens",0)
             turn.output_tokens+=usage.get("completion_tokens",0)
@@ -358,13 +391,19 @@ async def llm_plan(turn,state,message,profile,c):
                         data={"error":"User must request cancellation."}
                     else:
                         if name=="search_restaurants":
-                            args.setdefault("limit",5)
+                            args.setdefault("limit",3)
                         elif name=="get_menu":
-                            args.setdefault("limit",15)
+                            args.setdefault("limit",10)
                         data=await turn.call(name,args)
                 except (ValueError,TypeError,KeyError):
                     data={"error":"Invalid tool arguments; correct them."}
-                messages.append({"role":"tool","tool_call_id":call["id"],"content":json.dumps(data,ensure_ascii=False)})
+                messages.append({"role":"tool","tool_call_id":call["id"],"content":json.dumps(model_tool_data(name,data),ensure_ascii=False,separators=(",",":"))})
+            # A successful single-item mutation for an unambiguous category request can
+            # immediately get a server-validated preview, without another completion call.
+            if (turn.changed and turn.cart and len(turn.cart["items"])==1 and len(calls)==1
+                    and calls[0]["function"]["name"]=="add_to_cart" and "error" not in data
+                    and recoverable_food_request(message,c) and not re.search(r"\b(?:and|meals|snacks|desserts|sweets)\b",message,re.I)):
+                return await refresh_preview(turn,state)
         if turn.changed and turn.cart and turn.cart["items"]:
             return await refresh_preview(turn,state)
         return "I couldn't find a suitable option in this turn. Want to try a different dish?"
@@ -435,6 +474,16 @@ async def process(uid,token,message,emit,confirmation_id=None):
                         try:
                             text=await llm_plan(turn,state,message,profile,c)
                             text=await recover_catalogue(turn,state,message,profile,c,text)
+                        except ProviderRateLimit:
+                            # A rejected completion cannot execute tools. Recovery is limited
+                            # to recognised simple requests with no successful mutation and an empty cart.
+                            text="The AI service is temporarily rate limited. Please check your cart and try again later."
+                            text=await recover_catalogue(turn,state,message,profile,c,text)
+                            if turn.mode=="hybrid":
+                                turn.mode="rate_limited_hybrid"
+                                text="The AI service is busy, so I checked the catalogue directly.\n"+text
+                            else:
+                                await emit("error",{"message":"AI provider rate limited. No cart writes were replayed; check any items already added."})
                         except Exception:
                             logger.exception("LLM request failed")
                             # Never silently switch and risk duplicate mutations.
@@ -461,6 +510,7 @@ async def process(uid,token,message,emit,confirmation_id=None):
                     (turn.input_tokens*ip+turn.output_tokens*op)/1e6 if ip is not None and op is not None else None)
                 await emit("done",{"message":text,"mode":turn.mode,"tool_calls":turn.calls,
                     "input_tokens":turn.input_tokens,"output_tokens":turn.output_tokens,"cost_usd":cost,
+                    "provider_rate_limits":turn.provider_rate_limits,"provider_retries":turn.provider_retries,
                     "awaiting_confirmation":bool(state.get("pending")),"confirmation_phase":state.get("pending",{}).get("phase")})
         except Exception:
             logger.exception("Genie turn failed")

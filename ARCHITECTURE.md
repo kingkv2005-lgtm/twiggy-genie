@@ -58,8 +58,13 @@ The local planner handles common food requests, quantity edits, swaps, unavailab
 and vague requests without calling a paid model. It is intentionally less capable than an LLM.
 For narrowly recognized actionable meal/cuisine requests, an unproductive successful LLM turn
 can recover through that planner only when the cart is empty and no order or cart mutation
-occurred during the turn. Requests with unsupported modifiers and provider exceptions are not
-recovered. Hybrid turns retain LLM token metrics and report their mode explicitly.
+occurred during the turn. On HTTP 429 the completion request alone can be retried (at most two
+retries and 70 seconds of total waiting); existing MCP actions are never replayed. If retries
+cannot continue, the same restricted recovery can run for a recognized empty-cart request
+(`rate_limited_hybrid`). Other provider failures and unsupported requests do not trigger recovery.
+Hybrid turns retain LLM token metrics and report their mode explicitly. For a straightforward
+single-item category request, a successful add can be followed immediately by a validated
+preview without another model call.
 Only server-issued preview IDs can be used for checkout. The chat turn emits tool-call metadata,
 cart, preview, order and text events over SSE. LLM planning uses non-streaming provider calls;
 tool progress is streamed immediately and final text is sent in SSE chunks.
