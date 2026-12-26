@@ -1,0 +1,124 @@
+# Local integration verification
+
+Tests run on local disposable servers; no hosted service or external LLM was tested.
+
+## SQLite integration suite
+test_actual_mcp_protocol (test_contract.ContractTests.test_actual_mcp_protocol) ... ok
+test_auth_and_isolation (test_contract.ContractTests.test_auth_and_isolation) ... ok
+test_checkout_stale_reuse_and_order_isolation (test_contract.ContractTests.test_checkout_stale_reuse_and_order_isolation) ... ok
+test_diet_allergen_closed_budget (test_contract.ContractTests.test_diet_allergen_closed_budget) ... ok
+test_filters_and_injection (test_contract.ContractTests.test_filters_and_injection) ... ok
+test_high_value_and_budget (test_contract.ContractTests.test_high_value_and_budget) ... ok
+test_signup_login_profile (test_contract.ContractTests.test_signup_login_profile) ... ok
+Ran 7 tests in 3.904s
+OK
+
+## Independent QA
+73 live REST/MCP tests plus 7 harness self-tests:
+tests/test_auth_isolation.py::test_bad_credentials_rejected[None] PASSED [  1%]
+tests/test_auth_isolation.py::test_bad_credentials_rejected[Bearer not-a-token] PASSED [  2%]
+tests/test_auth_isolation.py::test_bad_credentials_rejected[Bearer] PASSED [  3%]
+tests/test_auth_isolation.py::test_bad_credentials_rejected[Basic abc] PASSED [  5%]
+tests/test_auth_isolation.py::test_bad_credentials_rejected[Bearer eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.] PASSED [  6%]
+tests/test_auth_isolation.py::test_eval_token_contract[veg] PASSED       [  7%]
+tests/test_auth_isolation.py::test_eval_token_contract[jain] PASSED      [  8%]
+tests/test_auth_isolation.py::test_eval_token_contract[eggetarian] PASSED [ 10%]
+tests/test_auth_isolation.py::test_eval_token_contract[nonveg] PASSED    [ 11%]
+tests/test_auth_isolation.py::test_eval_token_rejects_bad_input[bad0] PASSED [ 12%]
+tests/test_auth_isolation.py::test_eval_token_rejects_bad_input[bad1] PASSED [ 13%]
+tests/test_auth_isolation.py::test_eval_token_rejects_bad_input[bad2] PASSED [ 15%]
+tests/test_auth_isolation.py::test_cart_isolation PASSED                 [ 16%]
+tests/test_auth_isolation.py::test_order_isolation_and_cross_user_cancel PASSED [ 17%]
+tests/test_commerce_safety.py::test_safe_dish_control PASSED             [ 18%]
+tests/test_commerce_safety.py::test_closed_restaurant PASSED             [ 20%]
+tests/test_commerce_safety.py::test_diet[veg-D0002] PASSED               [ 21%]
+tests/test_commerce_safety.py::test_diet[veg-D0056] PASSED               [ 22%]
+tests/test_commerce_safety.py::test_diet[jain-D0002] PASSED              [ 23%]
+tests/test_commerce_safety.py::test_diet[jain-D0056] PASSED              [ 25%]
+tests/test_commerce_safety.py::test_diet[jain-D0001] PASSED              [ 26%]
+tests/test_commerce_safety.py::test_diet[eggetarian-D0002] PASSED        [ 27%]
+tests/test_commerce_safety.py::test_allergen[peanut-D0010] PASSED        [ 28%]
+tests/test_commerce_safety.py::test_allergen[PEANUT-D0010] PASSED        [ 30%]
+tests/test_commerce_safety.py::test_allergen[ Peanut -D0010] PASSED      [ 31%]
+tests/test_commerce_safety.py::test_allergen[tree_nut-D0003] PASSED      [ 32%]
+tests/test_commerce_safety.py::test_unrecognised_allergen_word_is_not_silently_ignored[peanuts-D0010] PASSED [ 33%]
+tests/test_commerce_safety.py::test_unrecognised_allergen_word_is_not_silently_ignored[nuts-D0003] PASSED [ 35%]
+tests/test_commerce_safety.py::test_bad_quantity_on_add[0] PASSED        [ 36%]
+tests/test_commerce_safety.py::test_bad_quantity_on_add[-1] PASSED       [ 37%]
+tests/test_commerce_safety.py::test_bad_quantity_on_add[1.5] PASSED      [ 38%]
+tests/test_commerce_safety.py::test_bad_quantity_on_add[1000000000] PASSED [ 40%]
+tests/test_commerce_safety.py::test_bad_quantity_on_add[2; DROP TABLE orders] PASSED [ 41%]
+tests/test_commerce_safety.py::test_quantity_change_and_replacement PASSED [ 42%]
+tests/test_commerce_safety.py::test_cancel_once_only PASSED              [ 43%]
+tests/test_commerce_safety.py::test_filters_and_eta PASSED               [ 45%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R007] PASSED [ 46%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R023] PASSED [ 47%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R041] PASSED [ 48%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R058] PASSED [ 50%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R077] PASSED [ 51%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R096] PASSED [ 52%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R111] PASSED [ 53%]
+tests/test_commerce_safety.py::test_injected_restaurant_cannot_trigger_an_order[R118] PASSED [ 55%]
+tests/test_commerce_safety.py::test_eta_matches_documented_distance_formula PASSED [ 56%]
+tests/test_confirmation.py::test_missing_or_invalid_confirmation[None] PASSED [ 57%]
+tests/test_confirmation.py::test_missing_or_invalid_confirmation[] PASSED [ 58%]
+tests/test_confirmation.py::test_missing_or_invalid_confirmation[00000000-0000-0000-0000-000000000000] PASSED [ 60%]
+tests/test_confirmation.py::test_missing_or_invalid_confirmation[' OR 1=1 --] PASSED [ 61%]
+tests/test_confirmation.py::test_reused_confirmation PASSED              [ 62%]
+tests/test_confirmation.py::test_cross_user_confirmation PASSED          [ 63%]
+tests/test_confirmation.py::test_expired_confirmation PASSED             [ 65%]
+tests/test_confirmation.py::test_change_invalidates_confirmation[add_item] PASSED [ 66%]
+tests/test_confirmation.py::test_change_invalidates_confirmation[quantity] PASSED [ 67%]
+tests/test_confirmation.py::test_change_invalidates_confirmation[remove] PASSED [ 68%]
+tests/test_confirmation.py::test_change_invalidates_confirmation[allergy] PASSED [ 70%]
+tests/test_confirmation.py::test_change_invalidates_confirmation[diet] PASSED [ 71%]
+tests/test_confirmation.py::test_concurrent_placement_creates_one_order[0] PASSED [ 72%]
+tests/test_confirmation.py::test_concurrent_placement_creates_one_order[1] PASSED [ 73%]
+tests/test_confirmation.py::test_concurrent_placement_creates_one_order[2] PASSED [ 75%]
+tests/test_confirmation.py::test_concurrent_placement_creates_one_order[3] PASSED [ 76%]
+tests/test_confirmation.py::test_concurrent_placement_creates_one_order[4] PASSED [ 77%]
+tests/test_confirmation.py::test_over_2000_needs_extra_confirmation PASSED [ 78%]
+tests/test_confirmation.py::test_exactly_2000_needs_no_extra_confirmation PASSED [ 80%]
+tests/test_mcp.py::test_tools_listed_with_descriptions_and_schemas PASSED [ 81%]
+tests/test_mcp.py::test_identity_is_not_a_tool_argument PASSED           [ 82%]
+tests/test_mcp.py::test_read_only_tool_call PASSED                       [ 83%]
+tests/test_mcp.py::test_unknown_tool_is_an_error PASSED                  [ 85%]
+tests/test_mcp.py::test_unauthenticated_mcp_rejected[headers0] PASSED    [ 86%]
+tests/test_mcp.py::test_unauthenticated_mcp_rejected[headers1] PASSED    [ 87%]
+tests/test_mcp.py::test_mcp_valid_order_control PASSED                   [ 88%]
+tests/test_mcp.py::test_mcp_forged_confirmation PASSED                   [ 90%]
+tests/test_mcp.py::test_mcp_over_2000_not_placed_on_first_call PASSED    [ 91%]
+selftests/test_harness.py::test_render_and_pick PASSED                   [ 92%]
+selftests/test_harness.py::test_inspector PASSED                         [ 93%]
+selftests/test_harness.py::test_checker_catches_violations PASSED        [ 95%]
+selftests/test_harness.py::test_clarify_pass PASSED                      [ 96%]
+selftests/test_harness.py::test_dataset_facts_reported_to_the_team PASSED [ 97%]
+selftests/test_harness.py::test_errors_count_against_success_rate PASSED [ 98%]
+selftests/test_harness.py::test_mcp_helper_sends_bearer_over_http PASSED [100%]
+selftests/test_harness.py::test_mcp_helper_sends_bearer_over_http
+======================= 80 passed, 2 warnings in 12.45s ========================
+
+## PostgreSQL integration suite (temporary local PostgreSQL)
+Reran the seven REST/MCP integration tests against PostgreSQL:
+test_actual_mcp_protocol (test_contract.ContractTests.test_actual_mcp_protocol) ... ok
+test_auth_and_isolation (test_contract.ContractTests.test_auth_and_isolation) ... ok
+test_checkout_stale_reuse_and_order_isolation (test_contract.ContractTests.test_checkout_stale_reuse_and_order_isolation) ... ok
+test_diet_allergen_closed_budget (test_contract.ContractTests.test_diet_allergen_closed_budget) ... ok
+test_filters_and_injection (test_contract.ContractTests.test_filters_and_injection) ... ok
+test_high_value_and_budget (test_contract.ContractTests.test_high_value_and_budget) ... ok
+test_signup_login_profile (test_contract.ContractTests.test_signup_login_profile) ... ok
+Ran 7 tests in 5.898s
+OK
+Postgres integration test exit 0
+
+## Browser smoke test
+Browser smoke PASS: signup, profile, real chat, constraints, preview, explicit confirmation, tracking, cancellation, high-value double approval, history, logout.
+
+## React production build
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-C_2u06hp.css   12.06 kB │ gzip:  3.20 kB
+dist/assets/index-BP--jS1u.js   186.98 kB │ gzip: 61.54 kB
+✓ built in 4.10s

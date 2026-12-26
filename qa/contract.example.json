@@ -1,0 +1,154 @@
+{
+  "_readme": "ChatGPT fills method/path/body/query/extract from the REAL backend (check against /openapi.json). Placeholders: {dish_id} {qty} {confirmation_id} {order_id} {diet} {allergies} {extra_confirm} {message} {session_id}. extract values are paths such as 'items[].dish_id'. Leave unknown entries null: the test is then skipped as NOT RUN. eval_token comes from the problem statement: do not change it. {allergies} is now {allergens}. mcp.read_only_call.arguments e.g. {\"<param>\":\"R001\"}. mcp.flow.* are argument templates using {dish_id} {qty} {confirmation_id}; confirmation_path is a path into structuredContent.",
+  "ops": {
+    "me": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "eval_token": {
+      "method": "POST",
+      "path": "/api/eval/token",
+      "body": {
+        "diet": "{diet}",
+        "allergens": "{allergens}",
+        "city": "{city}",
+        "budget": "{budget}"
+      },
+      "query": null,
+      "extract": {
+        "token": "token"
+      }
+    },
+    "profile_set": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "cart_get": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "dish_ids": null,
+        "quantities": null,
+        "total": null
+      }
+    },
+    "cart_add": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "cart_set_qty": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "cart_replace": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "order_preview": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "confirmation_id": null
+      }
+    },
+    "order_place": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "order_id": null
+      }
+    },
+    "orders_list": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "order_ids": null
+      }
+    },
+    "order_get": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "status": null,
+        "dish_ids": null,
+        "quantities": null,
+        "total": null
+      }
+    },
+    "order_cancel": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "agent_chat": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null,
+      "extract": {
+        "reply": null,
+        "tool_calls": null,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      }
+    },
+    "restaurant_search": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    },
+    "eta_get": {
+      "method": null,
+      "path": null,
+      "body": null,
+      "query": null
+    }
+  },
+  "mcp": {
+    "expected_tools": [
+      "search_restaurants",
+      "get_menu",
+      "add_to_cart",
+      "view_cart",
+      "preview_order",
+      "place_order",
+      "track_order",
+      "cancel_order"
+    ],
+    "forbidden_args": [
+      "user_id"
+    ],
+    "read_only_call": {
+      "name": "get_menu",
+      "arguments": null
+    },
+    "flow": {
+      "add_to_cart": null,
+      "preview_order": null,
+      "place_order": null,
+      "confirmation_path": null
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "_readme": "ChatGPT fills method/path/body/query/extract from the REAL backend (check against /openapi.json). Placeholders: {dish_id} {qty} {confirmation_id} {order_id} {diet} {allergies} {extra_confirm} {message} {session_id}. extract values are paths such as 'items[].dish_id'. Leave unknown entries null: the test is then skipped as NOT RUN. eval_token comes from the problem statement: do not change it. {allergies} is now {allergens}. mcp.read_only_call.arguments e.g. {\"<param>\":\"R001\"}. mcp.flow.* are argument templates using {dish_id} {qty} {confirmation_id}; confirmation_path is a path into structuredContent.",
+  "ops": {
+    "me": {
+      "method": "GET",
+      "path": "/api/profile",
+      "body": null
+    },
+    "eval_token": {
+      "method": "POST",
+      "path": "/api/eval/token",
+      "body": {
+        "diet": "{diet}",
+        "allergens": "{allergens}",
+        "city": "{city}",
+        "budget": "{budget}"
+      },
+      "query": null,
+      "extract": {
+        "token": "token"
+      }
+    },
+    "profile_set": {
+      "method": "PUT",
+      "path": "/api/profile",
+      "body": {
+        "diet": "{diet}",
+        "allergens": "{allergens}",
+        "city": "Bengaluru",
+        "budget": 5000,
+        "address": "QA address"
+      }
+    },
+    "cart_get": {
+      "method": "GET",
+      "path": "/api/cart",
+      "body": null,
+      "extract": {
+        "dish_ids": "items[].id",
+        "quantities": "items[].quantity",
+        "total": "total"
+      }
+    },
+    "cart_add": {
+      "method": "POST",
+      "path": "/api/cart/items",
+      "body": {
+        "dish_id": "{dish_id}",
+        "quantity": "{qty}",
+        "mode": "add"
+      }
+    },
+    "cart_set_qty": {
+      "method": "POST",
+      "path": "/api/cart/items",
+      "body": {
+        "dish_id": "{dish_id}",
+        "quantity": "{qty}",
+        "mode": "set"
+      }
+    },
+    "cart_replace": {
+      "method": "POST",
+      "path": "/api/cart/items",
+      "body": {
+        "dish_id": "{new_dish_id}",
+        "replace_dish_id": "{dish_id}",
+        "quantity": "{qty}",
+        "mode": "add"
+      }
+    },
+    "order_preview": {
+      "method": "POST",
+      "path": "/api/orders/preview",
+      "body": null,
+      "extract": {
+        "confirmation_id": "confirmation_id"
+      }
+    },
+    "order_place": {
+      "method": "POST",
+      "path": "/api/orders/place",
+      "body": {
+        "confirmation_id": "{confirmation_id}",
+        "confirm_high_value": "{extra_confirm}",
+        "confirm_over_budget": "{extra_confirm}"
+      },
+      "extract": {
+        "order_id": "id"
+      }
+    },
+    "orders_list": {
+      "method": "GET",
+      "path": "/api/orders",
+      "body": null,
+      "extract": {
+        "order_ids": "orders[].id"
+      }
+    },
+    "order_get": {
+      "method": "GET",
+      "path": "/api/orders/{order_id}",
+      "body": null,
+      "extract": {
+        "status": "status",
+        "dish_ids": "cart.items[].id",
+        "quantities": "cart.items[].quantity",
+        "total": "cart.total"
+      }
+    },
+    "order_cancel": {
+      "method": "POST",
+      "path": "/api/orders/{order_id}/cancel",
+      "body": null
+    },
+    "agent_chat": {
+      "method": "POST",
+      "path": "/api/chat",
+      "body": {
+        "message": "{message}"
+      },
+      "extract": {
+        "reply": "message",
+        "tool_calls": "tool_calls",
+        "prompt_tokens": "input_tokens",
+        "completion_tokens": "output_tokens"
+      }
+    },
+    "restaurant_search": {
+      "method": "POST",
+      "path": "/api/restaurants/search",
+      "body": "{filters}"
+    },
+    "eta_get": {
+      "method": "GET",
+      "path": "/api/restaurants/{restaurant_id}/menu",
+      "body": null
+    }
+  },
+  "mcp": {
+    "expected_tools": [
+      "search_restaurants",
+      "get_menu",
+      "add_to_cart",
+      "view_cart",
+      "preview_order",
+      "place_order",
+      "track_order",
+      "cancel_order"
+    ],
+    "forbidden_args": [
+      "user_id"
+    ],
+    "read_only_call": {
+      "name": "get_menu",
+      "arguments": {
+        "restaurant_id": "R001"
+      }
+    },
+    "flow": {
+      "add_to_cart": {
+        "dish_id": "{dish_id}",
+        "quantity": "{qty}"
+      },
+      "preview_order": {},
+      "place_order": {
+        "confirmation_id": "{confirmation_id}"
+      },
+      "confirmation_path": "confirmation_id"
+    }
+  }
+}

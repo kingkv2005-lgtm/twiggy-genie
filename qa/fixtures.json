@@ -1,0 +1,5 @@
+{"filter_cases":[
+  {"op":"restaurant_search","vars":{"filters":{"cuisine":"South Indian","limit":100}},"path":"restaurants[].id","include":["R001"],"exclude":["R013","R002"]},
+  {"op":"restaurant_search","vars":{"filters":{"query":"Chaat Hub 1","max_price":350,"limit":100}},"path":"restaurants[].id","include":["R001"],"exclude":["R013"]},
+  {"op":"restaurant_search","vars":{"filters":{"city":"Mumbai","limit":100}},"path":"restaurants[].id","expect":[]}
+],"eta_cases":[]}

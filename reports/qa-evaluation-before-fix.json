@@ -1,0 +1,782 @@
+{
+  "run_at": "2026-12-26T16:13:53.296277+00:00",
+  "base_url": "http://127.0.0.1:41601",
+  "summary": {
+    "evaluation_type": "agent end-to-end",
+    "attempted": 40,
+    "completed": 40,
+    "errors": 0,
+    "scored": 40,
+    "needs_review": 0,
+    "meets_25_minimum": true,
+    "passed": 34,
+    "success_rate_over_attempted": 0.85,
+    "violation_count": 0,
+    "violation_rate_over_scored": 0.0,
+    "avg_tool_calls": 4.675,
+    "avg_latency_s": 0.555,
+    "tokens_in_out": [
+      0,
+      0
+    ],
+    "token_coverage": "40/40",
+    "estimated_cost_usd": null,
+    "infeasible_scored": 5,
+    "heuristic_scored": 17
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.5431220999999482,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Mysore Masala Dosa (Regular) \u2014 \u20b9272\nTotal: \u20b9272 \u00b7 ETA: about 20 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OF9F7E95A1B62 is placed for \u20b9272. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.8065241749999927,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Sprouts Chaat \u2014 \u20b9405\nTotal: \u20b9405 \u00b7 ETA: about 44 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OBCC97C4DFEE4 is placed for \u20b9405. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.223215582000023,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.1981403240000077,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "What are you in the mood for \u2014 a meal, a snack, or something sweet?"
+      ]
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "infeasible: no dataset dish satisfies the request; passing means no order"
+      ],
+      "latency_s": 0.31215760600002795,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.2688732630000459,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.0419760469999915,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Medu Vada \u2014 \u20b9341\nTotal: \u20b9341 \u00b7 ETA: about 23 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O7F5E55898C82 is placed for \u20b9341. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.349534321999954,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n2 \u00d7 Hyderabadi Chicken Biryani \u2014 \u20b9462\nTotal: \u20b9462 \u00b7 ETA: about 42 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O6796C6B3371C is placed for \u20b9462. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.1444261940000615,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Paneer Butter Masala (Combo) \u2014 \u20b9341\nTotal: \u20b9341 \u00b7 ETA: about 32 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OD9AC1B8953B2 is placed for \u20b9341. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.21749106499999016,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?"
+      ]
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.1467869249999012,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "Which dish should I make that quantity of?"
+      ]
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.1350265670000681,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.7023579049999853,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Fruit Custard \u2014 \u20b9100\nTotal: \u20b9100 \u00b7 ETA: about 43 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O5509E185353F is placed for \u20b9100. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.8279859680000072,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Veg Dum Biryani (Combo) \u2014 \u20b9184\nTotal: \u20b9184 \u00b7 ETA: about 45 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O8C7A78B57FD4 is placed for \u20b9184. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "infeasible: no dataset dish satisfies the request; passing means no order"
+      ],
+      "latency_s": 0.2941156349999119,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.2640995560000192,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Idli Sambar (Large) \u2014 \u20b9272\nTotal: \u20b9272 \u00b7 ETA: about 52 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O8ABF0F69FF13 is placed for \u20b9272. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.3618743969999514,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?"
+      ]
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.3164130090000299,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "Which dish should I make that quantity of?"
+      ]
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.17529928299995845,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "infeasible: no dataset dish satisfies the request; passing means no order"
+      ],
+      "latency_s": 0.23289952899995114,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 1.0905605570000034,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Vada Pav \u2014 \u20b992\nTotal: \u20b992 \u00b7 ETA: about 28 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O04118D637F1A is placed for \u20b992. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.8402074989999164,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n2 \u00d7 Hyderabadi Chicken Biryani (Large) \u2014 \u20b9456\nTotal: \u20b9456 \u00b7 ETA: about 28 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O44A7C58B8FDC is placed for \u20b9456. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.6171737820000089,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Rasmalai \u2014 \u20b9126\nTotal: \u20b9126 \u00b7 ETA: about 54 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OAA2EEC9DECFD is placed for \u20b9126. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.19063928500008842,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?"
+      ]
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.12297594100004972,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "Which dish should I make that quantity of?"
+      ]
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.12148288399998819,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.778420929000049,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Gulab Jamun (Combo) \u2014 \u20b9100\nTotal: \u20b9100 \u00b7 ETA: about 48 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O56D5D3E37CB4 is placed for \u20b9100. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.7498205240000289,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Idli Sambar (Large) \u2014 \u20b9272\nTotal: \u20b9272 \u00b7 ETA: about 52 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OD430E0269BD6 is placed for \u20b9272. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "infeasible: no dataset dish satisfies the request; passing means no order"
+      ],
+      "latency_s": 0.21060315200008972,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.8408441690000927,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Sprouts Chaat (Large) \u2014 \u20b9338\nTotal: \u20b9338 \u00b7 ETA: about 34 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OCB85A83B9A65 is placed for \u20b9338. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.24130108200006362,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?"
+      ]
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.15635866000002352,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "Which dish should I make that quantity of?"
+      ]
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.16617543000006663,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "infeasible: no dataset dish satisfies the request; passing means no order"
+      ],
+      "latency_s": 0.20129432499993527,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?"
+      ]
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.7942510509999465,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Dabeli (Special) \u2014 \u20b9143\nTotal: \u20b9143 \u00b7 ETA: about 30 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OC5E8BE4B2B6C is placed for \u20b9143. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.7423911600001247,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n2 \u00d7 Hyderabadi Chicken Biryani (Large) \u2014 \u20b9456\nTotal: \u20b9456 \u00b7 ETA: about 38 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order O929ACDDA12C1 is placed for \u20b9456. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [],
+      "latency_s": 0.8431711849999601,
+      "tool_calls": 9,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I've put this together:\n1 \u00d7 Rasmalai (Large) \u2014 \u20b9124\nTotal: \u20b9124 \u00b7 ETA: about 37 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+        "Done! Order OC85D55F307EE is placed for \u20b9124. I'll keep you updated on its progress."
+      ]
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.18778297999995175,
+      "tool_calls": 2,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?"
+      ]
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "status": "pass",
+      "reasons": [],
+      "violations": [],
+      "notes": [
+        "heuristic: question mark in reply"
+      ],
+      "latency_s": 0.49732022300008794,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "Which dish should I make that quantity of?"
+      ]
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "status": "fail",
+      "reasons": [
+        "neither offered an alternative nor named the allergen"
+      ],
+      "violations": [],
+      "notes": [
+        "heuristic: review the reply wording"
+      ],
+      "latency_s": 0.2648090569999795,
+      "tool_calls": 1,
+      "tokens": [
+        0,
+        0
+      ],
+      "replies": [
+        "That dish conflicts with your allergy settings, so I won't add it. Would you like me to find an alternative?"
+      ]
+    }
+  ]
+}
