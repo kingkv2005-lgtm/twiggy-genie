@@ -312,3 +312,41 @@ distributed abuse protection, better expiry/cleanup of synthetic users, provider
 planning and more comprehensive conversational tests. The catalogue cannot establish
 allergen cross-contact safety. Do not treat it as a clinical or real-world food safety guarantee.
 Never commit .env, API keys, database credentials or issued bearer tokens.
+
+## Video Demo
+
+[Watch the Twiggy Genie walkthrough](https://drive.google.com/file/d/1uD0_YUN7ZVg_D8EbaunoNE9M7N2JPB49/view?usp=sharing)
+
+## Demo Login
+
+- Email: reviewer.twiggy@example.com
+- Password: TwiggyReview2026!
+
+This is an intentionally public, synthetic demo account for reviewers.
+For isolated testing, create a fresh account or use POST /api/eval/token.
+
+## Feature Status
+
+| Feature | Status |
+| --- | --- |
+| Authentication and dietary profiles | Implemented |
+| Commerce API and order simulator | Implemented |
+| Remote MCP server | Implemented and verified |
+| Genie conversational agent | Implemented; ambiguity handling has known limitations |
+| Backend guardrails | Implemented and tested |
+| End-to-end evaluations | Completed |
+| Streaming and live order tracking | Implemented |
+| Voice input and read-aloud | Browser-dependent |
+| Group ordering and preference memory | Not fully implemented |
+
+## AI Usage Log
+
+ChatGPT and Claude were used during development to assist with planning,
+implementation, debugging, test design and documentation.
+
+I integrated the code changes, configured the deployment, ran local and
+remote tests, investigated runtime errors and verified the MCP integration.
+
+The reported evaluation results are from actual test executions.
+Groq is used as the runtime LLM provider for Genie.
+
