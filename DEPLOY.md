@@ -1,5 +1,9 @@
 # Run and deploy Twiggy Genie
 
+The live competition deployment is already running at https://twiggy-genie-epc6.onrender.com
+from https://github.com/kingkv2005-lgtm/twiggy-genie. The instructions below also support a new deployment.
+[Recorded verification](reports/deployed-verification.md).
+
 ## 1. Windows local setup
 Open the extracted twiggy-genie folder in VS Code. Python 3.12 and Node.js 22 LTS are recommended.
 In PowerShell:
@@ -32,7 +36,7 @@ LLM_MODEL=openai/gpt-oss-20b
 ```
 
 Restart the backend after editing. Test one natural-language message, inspect the tool trace and then
-run `python scripts/evaluate.py --llm --limit 25 --output reports/llm-evaluation.json` (or all 40).
+run `python scripts/evaluate.py --llm --limit 25 --delay 65 --resume --stop-on-runtime-error --output reports/llm-evaluation-rerun.json` (or all 40).
 API rate limits may affect the run: check the provider account and keep honest errors in the report.
 The offline planner is available without a key but isn't a replacement for actual LLM testing.
 Official tool use: https://console.groq.com/docs/tool-use/overview .
@@ -69,14 +73,16 @@ Configure env vars in the service settings (not the repository):
 
 | Key | Value |
 | --- | --- |
-| PORT | 8000 |
+| PORT | Platform-provided port (observed 10000 on the live Render service) |
 | DATABASE_URL | Your actual PostgreSQL connection string |
-| MCP_INTERNAL_URL | http://127.0.0.1:8000/mcp |
-| PUBLIC_BASE_URL | https://your-actual-service.onrender.com |
+| MCP_INTERNAL_URL | Optional on Render; inferred from PORT |
+| PUBLIC_BASE_URL | Your exact public HTTPS origin (live: https://twiggy-genie-epc6.onrender.com) |
 | FRONTEND_ORIGINS | https://your-actual-service.onrender.com |
 | LLM_API_KEY | Your real provider key |
 | LLM_BASE_URL | https://api.groq.com/openai/v1 |
 | LLM_MODEL | openai/gpt-oss-20b, if enabled for your account |
+| LLM_INPUT_PRICE_PER_MILLION | Optional provider pricing for estimated evaluation cost |
+| LLM_OUTPUT_PRICE_PER_MILLION | Optional provider pricing for estimated evaluation cost |
 
 Render may assign the URL during creation; update PUBLIC_BASE_URL and FRONTEND_ORIGINS to that exact
 HTTPS origin and redeploy. The health check path is /api/health.
@@ -98,6 +104,9 @@ https://render.com/docs/free .
 - Verify online test token and MCP tools using the official Python client and an MCP Inspector session.
 - Evaluate at least 25 actual intents against the deployed agent. Save real results to README and reports/.
 - Ensure the public GitHub repo contains the latest integration, README, architecture and eval reports.
+- Verify the nine live MCP QA tests: from `qa/` set `TWIGGY_BASE_URL` and `TWIGGY_MCP_URL`
+  to the deployed URLs and run `python -m pytest -v tests/test_mcp.py`.
+- For a fresh evaluation, follow the commands in README; keep the original measured report intact.
 - Record demo if required. Submit exactly the repository, public app, MCP endpoint and other items requested.
 
 A local passing test or local Docker build is not proof of deployed correctness.

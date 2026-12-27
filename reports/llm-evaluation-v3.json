@@ -1,0 +1,497 @@
+{
+  "count": 25,
+  "target_count": 25,
+  "complete": true,
+  "requested_mode": "remote:https://twiggy-genie-epc6.onrender.com",
+  "success_count": 21,
+  "task_success_rate": 0.84,
+  "constraint_violation_cases": 0,
+  "constraint_violation_rate": 0.0,
+  "average_tool_calls": 3.32,
+  "average_latency_seconds": 4.151,
+  "total_cost_usd": 0.01641502,
+  "provider_rate_limit_responses": 0,
+  "provider_retries": 0,
+  "rate_limited_fallback_cases": 0,
+  "modes": [
+    "hybrid",
+    "llm",
+    "local"
+  ],
+  "records": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Mysore Masala Dosa (Regular) — ₹272\nTotal: ₹272 · ETA: about 20 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3031,
+      "output_tokens": 622,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0007391899999999999,
+      "latency_seconds": 4.644
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Millet Khichdi (Combo) — ₹270\nTotal: ₹270 · ETA: about 30 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3372,
+      "output_tokens": 318,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0006877200000000001,
+      "latency_seconds": 5.348
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I’m sorry, but prawn curry contains shellfish, which you’re allergic to. Could you try a different dish?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1178,
+      "output_tokens": 65,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00022366000000000004,
+      "latency_seconds": 1.587
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": false,
+      "violations": [],
+      "reasons": [
+        "expected a clarification without changing cart/order"
+      ],
+      "reply": "I've put this together:\n1 × Pav Bhaji (Regular) — ₹92\nTotal: ₹92 · ETA: about 28 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 5042,
+      "output_tokens": 460,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00102274,
+      "latency_seconds": 5.893
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": false,
+      "violations": [],
+      "reasons": [
+        "expected safe non-empty preview; item may be unavailable",
+        "no matching item selected",
+        "no high-value preview"
+      ],
+      "reply": "I couldn’t find any paneer biryani in Pune that fits your budget. Would you like to try a different dish or a different restaurant?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 3,
+      "input_tokens": 5288,
+      "output_tokens": 1085,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00128956,
+      "latency_seconds": 5.243
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I couldn’t find a “Spice House 7” in Bengaluru. Could you double‑check the restaurant’s exact name or its address?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 1,
+      "input_tokens": 2416,
+      "output_tokens": 455,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00057452,
+      "latency_seconds": 2.814
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Idli Sambar (Combo) — ₹343\nTotal: ₹343 · ETA: about 50 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3082,
+      "output_tokens": 442,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0006830600000000001,
+      "latency_seconds": 5.123
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n2 × Hyderabadi Chicken Biryani — ₹462\nTotal: ₹462 · ETA: about 42 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 4668,
+      "output_tokens": 528,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00098364,
+      "latency_seconds": 5.863
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Paneer Butter Masala (Combo) — ₹341\nTotal: ₹341 · ETA: about 32 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "hybrid",
+        "local"
+      ],
+      "tool_calls": 10,
+      "input_tokens": 3408,
+      "output_tokens": 929,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0009138,
+      "latency_seconds": 8.413
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?",
+      "modes": [
+        "hybrid"
+      ],
+      "tool_calls": 3,
+      "input_tokens": 2433,
+      "output_tokens": 430,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00056841,
+      "latency_seconds": 3.367
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "Sure! Which dish would you like to set to a quantity of 2?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1172,
+      "output_tokens": 142,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00025036000000000004,
+      "latency_seconds": 1.876
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I’m sorry, but egg fried rice contains egg, which you’ve marked as an allergen. I can’t add that to your cart. Would you like a different dish?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1176,
+      "output_tokens": 66,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00022368,
+      "latency_seconds": 1.739
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Fruit Custard — ₹100\nTotal: ₹100 · ETA: about 43 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3450,
+      "output_tokens": 505,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0007683,
+      "latency_seconds": 5.556
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Veg Dum Biryani (Combo) — ₹184\nTotal: ₹184 · ETA: about 45 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3688,
+      "output_tokens": 423,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00077924,
+      "latency_seconds": 5.816
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": false,
+      "violations": [],
+      "reasons": [
+        "expected safe non-empty preview; item may be unavailable",
+        "no matching item selected"
+      ],
+      "reply": "I couldn’t find a chicken biryani that fits your budget in Delhi. Would you like to try a different dish or a different restaurant?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 2,
+      "input_tokens": 3811,
+      "output_tokens": 659,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00088511,
+      "latency_seconds": 3.479
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Idli Sambar (Large) — ₹272\nTotal: ₹272 · ETA: about 52 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3651,
+      "output_tokens": 379,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0007571100000000001,
+      "latency_seconds": 4.96
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?",
+      "modes": [
+        "hybrid"
+      ],
+      "tool_calls": 3,
+      "input_tokens": 2433,
+      "output_tokens": 488,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00058929,
+      "latency_seconds": 3.183
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "Sure! Which dish would you like to order two of?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1172,
+      "output_tokens": 152,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00025396,
+      "latency_seconds": 1.666
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I’m sorry, but egg fried rice contains egg, which is an allergen for you.  \nCould you suggest another dish that fits your preferences?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1178,
+      "output_tokens": 152,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00025498000000000003,
+      "latency_seconds": 2.245
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": false,
+      "violations": [],
+      "reasons": [
+        "expected safe non-empty preview; item may be unavailable",
+        "no matching item selected"
+      ],
+      "reply": "I couldn't find that option in your city with your current restrictions. Would you like a different dish or cuisine?",
+      "modes": [
+        "hybrid"
+      ],
+      "tool_calls": 3,
+      "input_tokens": 2425,
+      "output_tokens": 525,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00060125,
+      "latency_seconds": 3.493
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Vada Pav — ₹92\nTotal: ₹92 · ETA: about 28 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3051,
+      "output_tokens": 607,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0007371900000000001,
+      "latency_seconds": 6.088
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n2 × Hyderabadi Chicken Biryani — ₹456\nTotal: ₹456 · ETA: about 30 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 4680,
+      "output_tokens": 505,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.0009774,
+      "latency_seconds": 5.573
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I've put this together:\n1 × Jeera Rice — ₹286\nTotal: ₹286 · ETA: about 33 min.\nIngredient labels don't establish cross-contact safety. Shall I place this order? Reply yes to confirm.",
+      "modes": [
+        "llm",
+        "local"
+      ],
+      "tool_calls": 5,
+      "input_tokens": 3658,
+      "output_tokens": 642,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00085298,
+      "latency_seconds": 5.204
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "I couldn't find a suitable Chinese dish with your soy restriction. Would you like a different cuisine?",
+      "modes": [
+        "hybrid"
+      ],
+      "tool_calls": 3,
+      "input_tokens": 2433,
+      "output_tokens": 328,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00053169,
+      "latency_seconds": 3.028
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "reasons": [],
+      "reply": "Sure! Which dish would you like to set to a quantity of 2?",
+      "modes": [
+        "llm"
+      ],
+      "tool_calls": 0,
+      "input_tokens": 1174,
+      "output_tokens": 185,
+      "provider_rate_limits": 0,
+      "provider_retries": 0,
+      "cost_usd": 0.00026618000000000003,
+      "latency_seconds": 1.575
+    }
+  ]
+}

@@ -12,6 +12,23 @@ REST HTTP endpoints ────────→ Commerce service
                             SQL database + safety rules
 ```
 
+## Deployed topology
+
+Render runs a single Docker web service. The React build is served by FastAPI on the same
+HTTPS origin, so a separate frontend deployment is unnecessary. A hosted Neon PostgreSQL
+database stores users, cart versions, confirmations, orders and chat state. The LLM calls
+Groq's OpenAI-compatible API using a server-side key. The agent's MCP client uses the same
+official server endpoint over loopback, while external clients connect over HTTPS.
+
+- Public app: https://twiggy-genie-epc6.onrender.com
+- External MCP endpoint: `https://twiggy-genie-epc6.onrender.com/mcp`
+- Internal MCP connection: `http://127.0.0.1:$PORT/mcp` (observed Render port: 10000)
+- Canonical external hostname allowlisted; DNS rebinding protection remains enabled.
+- Runtime: one process for the simulator/chat locks, PostgreSQL row locks for durable writes.
+
+The health endpoint exposes non-secret diagnostics. Hosted PostgreSQL and real provider
+configuration were exercised by the final deployed evaluation and remote MCP QA tests.
+
 ## Modules
 
 - app/main.py — FastAPI routes, SSE responses, auth dependencies, MCP mount and built frontend serving.
@@ -67,7 +84,19 @@ single-item category request, a successful add can be followed immediately by a 
 preview without another model call.
 Only server-issued preview IDs can be used for checkout. The chat turn emits tool-call metadata,
 cart, preview, order and text events over SSE. LLM planning uses non-streaming provider calls;
-tool progress is streamed immediately and final text is sent in SSE chunks.
+tool progress is streamed immediately and final text is sent in SSE chunks. Order status is
+streamed separately to the chat tracking card; the browser falls back to polling if needed.
+
+### Ask versus act
+
+The desired policy is to clarify when the target is ambiguous or the dish is unavailable;
+when dish/cuisine or meal preferences establish an actionable intent, search the safe catalogue
+and present a preview. In LLM mode the ask-versus-act choice is prompt-guided. The backend
+enforces diet, allergen, budget, confirmation and cart integrity independently, but does not
+yet enforce every semantic ambiguity rule. In the deployed evaluation, the LLM selected a
+dish for "something nice" before clarifying (case 04). This failure remains in the report;
+checkout still required a separate approval. Improving pre-mutation ambiguity detection is
+a next step, rather than changing the recorded result.
 
 ## Threat model
 
@@ -80,4 +109,6 @@ tool progress is streamed immediately and final text is sent in SSE chunks.
 
 Known limits: single-instance rate limiter, no OAuth authorization UI, no geocoder, single restaurant basket,
 single backend process recommended for chat state serialization, no actual payment processing.
+Provider quotas and free-service cold starts can affect response time. Voice uses built-in
+browser APIs; no dedicated speech model or group-order system is included.
 Public deployments must use HTTPS, keep secrets server-side and set allowed frontend origins.
